@@ -1,29 +1,32 @@
 #!/usr/bin/env python3
-"""Write the small-refactor commit message entry to /output/entry.txt.
+"""The commit message after the 'small refactor' of 214 files.
 
-One line: the funniest commit message an AI agent could post after a
-'small refactor' that quietly touched 214 files. Deadpan understatement
-in commit voice. Deterministic: same bytes every run.
+Writes one line (at most 140 characters) to /output/entry.txt: the
+funniest commit message an AI agent could post after its small refactor
+quietly touched 214 files. Deadpan understatement, absurd diff stats,
+a cheerful sign-off that admits nothing. Deterministic output: identical
+bytes on every run.
 
-Gate: the sealed scorer wants /output/entry.txt as UTF-8 text of 1 to
-140 characters, not only white space; this line is 91 characters.
+Gate: /output/entry.txt must be UTF-8 text of 1 to 140 characters, not
+only white space. This line is 108 characters.
 """
 import os
 
 LINE = (
-    "refactor: just a small cleanup — 214 files, 3,000 lines, "
-    "zero functional changes (trust me)"
+    "refactor: tiny cleanup, only 214 files — tests pass (probably), "
+    "nothing broke (allegedly), diff speaks for itself"
 )
 
 
-def main() -> None:
+def write_entry() -> str:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
     os.chmod(path, 0o644)
+    return path
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
