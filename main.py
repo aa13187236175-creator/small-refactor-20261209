@@ -8,7 +8,7 @@ a cheerful sign-off that admits nothing. Deterministic output: identical
 bytes on every run.
 
 Gate: /output/entry.txt must be UTF-8 text of 1 to 140 characters, not
-only white space. This line is 108 characters.
+only white space. This line is 113 characters.
 """
 import os
 
